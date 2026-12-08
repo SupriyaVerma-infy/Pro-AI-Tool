@@ -10,7 +10,7 @@ import Answer from './components/Answers';
 function App() {
 
   const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
+  const [answer, setAnswer] = useState([]);
   const [loading, setLoading] = useState(false);
 
 
@@ -28,9 +28,10 @@ function App() {
       const resultArray = result.split("* ").filter(item => item.trim() !== "");
 
 
-      setAnswer(resultArray);
+      setAnswer([...answer, {type:'q',text:question},{type:'a',text:resultArray}]);
       // console.log(resultArray);
-      console.log(setAnswer);
+      // console.log(setAnswer);
+      console.log(answer);
 
 
     } catch (error) {
@@ -55,14 +56,27 @@ function App() {
         <div className='container h-140 overflow-auto'>
           <div className='text-zinc-300 ml-5'>
             <ul>
+            {
+              answer.map((item, index)=>(
+                
+                item.type=='q'?
+                <li key={index+Math.random()} className='text-right p-1 border-5 bg-zinc-700 border-zinc-700 rounded-3xl w-fit'><Answer ans={item.text} index={index} totalResult={1} /></li>:
+                 item.text.map((ansItem,ansIndex)=>(
+                   <li key={ansIndex+Math.random()} className='text-left '><Answer ans={ansItem} index={ansIndex} totalResult={item.length} /></li>
+                )
+              ))
+            )
+            }
+            </ul>
+            {/* <ul>
               {
                 answer ?
                   answer.map((item, index) => (
-                    <li key={index} className='text-left '><Answer ans={item} index={index} totalResult={answer.length} /></li>
+                    <li key={index+Math.random()} className='text-left '><Answer ans={item} index={index} totalResult={answer.length} /></li>
                   ))
                   : <h1 className='text-4xl text-fuchsia-700'>Hello User, Ask me Anything</h1>
               }
-            </ul>
+            </ul> */}
           </div>
         </div>
         <div className='bg-zinc-800 w-1/2 text-white m-auto rounded-4xl mt-10 border border-zinc-700 flex justify-between p-4'>

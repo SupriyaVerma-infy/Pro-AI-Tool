@@ -1,5 +1,5 @@
  export function checkHeading(str) {
-    return /^\s*\*\*(.*?)\*\s*$/.test(str.trim());
+    return /^\s*\*\*(.*?)\*\s*$/.test(String(str).trim());
 }
 
 export function removeHeadingStars(str) {
